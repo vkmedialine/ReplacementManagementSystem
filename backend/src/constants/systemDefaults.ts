@@ -1,0 +1,401 @@
+import { JobStatus, ReplacementStatus, TemplateApprovalStatus, TemplateCategory } from '@prisma/client';
+
+export const APP_VERSION = '1.0.0';
+export const DEFAULT_APP_NAME = 'Service Center Management';
+export const DEFAULT_COMPANY_NAME = 'VK MEDIALINE';
+
+export const CURRENCY_MAP: Record<string, { label: string; symbol: string }> = {
+  INR: { label: 'Indian Rupee (INR)', symbol: '₹' },
+  USD: { label: 'US Dollar (USD)', symbol: '$' },
+  EUR: { label: 'Euro (EUR)', symbol: '€' },
+  GBP: { label: 'British Pound (GBP)', symbol: '£' },
+  AED: { label: 'UAE Dirham (AED)', symbol: 'د.إ' },
+  SGD: { label: 'Singapore Dollar (SGD)', symbol: 'S$' },
+  AUD: { label: 'Australian Dollar (AUD)', symbol: 'A$' },
+  CAD: { label: 'Canadian Dollar (CAD)', symbol: 'C$' },
+};
+
+export const SUPPORTED_DATE_FORMATS = ['DD-MM-YYYY', 'YYYY-MM-DD', 'MM-DD-YYYY', 'DD/MM/YYYY'] as const;
+
+export const SUPPORTED_LANGUAGES = [
+  { code: 'en', label: 'English (Default)' },
+  { code: 'en-IN', label: 'English (India)' },
+  { code: 'en-US', label: 'English (United States)' },
+  { code: 'en-GB', label: 'English (United Kingdom)' },
+  { code: 'hi', label: 'Hindi' },
+  { code: 'es', label: 'Spanish' },
+  { code: 'fr', label: 'French' },
+  { code: 'de', label: 'German' },
+  { code: 'ar', label: 'Arabic' },
+] as const;
+
+export const SYSTEM_DEVICE_CATEGORIES = [
+  { code: 'DESKTOP_COMPUTER', label: 'Desktop Computer' },
+  { code: 'LAPTOP', label: 'Laptop' },
+  { code: 'PRINTER', label: 'Printer' },
+  { code: 'SERVER', label: 'Server' },
+  { code: 'NAS_STORAGE', label: 'NAS Storage' },
+  { code: 'CCTV_CAMERA', label: 'CCTV Camera' },
+  { code: 'DVR_NVR', label: 'DVR / NVR' },
+  { code: 'MONITOR', label: 'Monitor' },
+  { code: 'UPS', label: 'UPS' },
+  { code: 'NETWORKING_DEVICES', label: 'Networking Devices' },
+  { code: 'ROUTER', label: 'Router' },
+  { code: 'SWITCH', label: 'Switch' },
+  { code: 'SCANNER', label: 'Scanner' },
+  { code: 'PROJECTOR', label: 'Projector' },
+  { code: 'KEYBOARD_MOUSE', label: 'Keyboard / Mouse' },
+  { code: 'OTHER_DEVICES', label: 'Other Devices' },
+] as const;
+
+export const REQUIRED_DATABASE_TABLES = [
+  'roles',
+  'permissions',
+  'role_permissions',
+  'users',
+  'customers',
+  'devices',
+  'device_categories',
+  'technicians',
+  'job_cards',
+  'job_status_history',
+  'job_assignments',
+  'job_diagnosis',
+  'inventory',
+  'job_parts',
+  'job_attachments',
+  'inventory_transactions',
+  'payments',
+  'receipts',
+  'whatsapp_templates',
+  'whatsapp_messages',
+  'replacements',
+  'replacement_items',
+  'whatsapp_accounts',
+  'whatsapp_contacts',
+  'whatsapp_conversations',
+  'whatsapp_portal_messages',
+  'whatsapp_message_statuses',
+  'whatsapp_media',
+  'whatsapp_portal_templates',
+  'whatsapp_quick_replies',
+  'whatsapp_labels',
+  'whatsapp_conversation_labels',
+  'whatsapp_assignments',
+  'whatsapp_internal_notes',
+  'whatsapp_webhook_events',
+  'whatsapp_notifications',
+  'company_settings',
+  'system_installations',
+  'audit_logs',
+] as const;
+
+export const SYSTEM_PERMISSIONS = [
+  { code: 'dashboard.view', module: 'Dashboard', description: 'View dashboard metrics and charts' },
+  { code: 'customers.read', module: 'Customers', description: 'View customer directory and history' },
+  { code: 'customers.write', module: 'Customers', description: 'Create and edit customers' },
+  { code: 'customers.delete', module: 'Customers', description: 'Delete customers' },
+  { code: 'devices.read', module: 'Devices', description: 'View registered devices' },
+  { code: 'devices.write', module: 'Devices', description: 'Add and edit devices' },
+  { code: 'devices.delete', module: 'Devices', description: 'Delete devices' },
+  { code: 'jobs.read', module: 'Job Cards', description: 'View service job cards' },
+  { code: 'jobs.write', module: 'Job Cards', description: 'Create and edit job cards' },
+  { code: 'jobs.delete', module: 'Job Cards', description: 'Delete or cancel job cards' },
+  { code: 'jobs.update_status', module: 'Job Cards', description: 'Update job status, diagnosis, and parts' },
+  { code: 'jobs.view_password', module: 'Job Cards', description: 'Decrypt and view customer device passwords' },
+  { code: 'payments.read', module: 'Payments', description: 'View payments and receipts' },
+  { code: 'payments.write', module: 'Payments', description: 'Receive payments and issue receipts' },
+  { code: 'payments.refund', module: 'Payments', description: 'Process payment refunds' },
+  { code: 'inventory.read', module: 'Inventory', description: 'View spare parts inventory' },
+  { code: 'inventory.write', module: 'Inventory', description: 'Add/edit parts and adjust stock' },
+  { code: 'technicians.read', module: 'Technicians', description: 'View technician profiles and workload' },
+  { code: 'technicians.manage', module: 'Technicians', description: 'Create and manage technicians' },
+  { code: 'reports.view', module: 'Reports', description: 'View and export analytical reports' },
+  { code: 'whatsapp.send', module: 'WhatsApp', description: 'Send WhatsApp updates and manage templates' },
+  { code: 'whatsapp.portal', module: 'WhatsApp Portal', description: 'Access WhatsApp Web portal, manage conversations and reply' },
+  { code: 'whatsapp.templates', module: 'WhatsApp Templates', description: 'Create and manage WhatsApp templates and quick replies' },
+  { code: 'replacements.read', module: 'Replacements', description: 'View replacement tickets and history' },
+  { code: 'replacements.write', module: 'Replacements', description: 'Create and update replacement requests' },
+  { code: 'settings.manage', module: 'Settings', description: 'Configure company, GST, WhatsApp, and system settings' },
+  { code: 'users.manage', module: 'Users & Roles', description: 'Manage users, roles, and permissions' },
+  { code: 'audit.view', module: 'Security', description: 'View system audit logs and backups' },
+] as const;
+
+export const SYSTEM_ROLE_DEFS: Record<
+  string,
+  { displayName: string; description: string; permissions: string[] }
+> = {
+  ADMIN: {
+    displayName: 'Super Administrator',
+    description: 'Full unrestricted access to all modules, security, and settings',
+    permissions: SYSTEM_PERMISSIONS.map((p) => p.code),
+  },
+  MANAGER: {
+    displayName: 'Manager',
+    description: 'Operations management across jobs, customers, technicians, inventory, and reports',
+    permissions: SYSTEM_PERMISSIONS.map((p) => p.code).filter((c) => c !== 'users.manage'),
+  },
+  RECEPTIONIST: {
+    displayName: 'Receptionist',
+    description: 'Front-desk customer intake, job registration, payments, receipts, and WhatsApp updates',
+    permissions: [
+      'dashboard.view',
+      'customers.read',
+      'customers.write',
+      'devices.read',
+      'devices.write',
+      'jobs.read',
+      'jobs.write',
+      'jobs.update_status',
+      'replacements.read',
+      'replacements.write',
+      'payments.read',
+      'payments.write',
+      'inventory.read',
+      'technicians.read',
+      'whatsapp.send',
+      'whatsapp.portal',
+      'whatsapp.templates',
+    ],
+  },
+  TECHNICIAN: {
+    displayName: 'Technician',
+    description: 'Diagnose assigned devices, log repair notes, add spare parts, and update job status',
+    permissions: [
+      'dashboard.view',
+      'customers.read',
+      'devices.read',
+      'devices.write',
+      'jobs.read',
+      'jobs.update_status',
+      'jobs.view_password',
+      'replacements.read',
+      'replacements.write',
+      'inventory.read',
+      'technicians.read',
+      'whatsapp.send',
+      'whatsapp.portal',
+    ],
+  },
+  ACCOUNTANT: {
+    displayName: 'Accountant',
+    description: 'Manage payments, refunds, GST reports, daily collections, and financial analytics',
+    permissions: [
+      'dashboard.view',
+      'customers.read',
+      'jobs.read',
+      'payments.read',
+      'payments.write',
+      'payments.refund',
+      'inventory.read',
+      'reports.view',
+    ],
+  },
+};
+
+export const SYSTEM_WHATSAPP_TEMPLATES = [
+  {
+    code: 'JOB_RECEIVED',
+    name: 'Job Received',
+    metaTemplateName: 'job_received_notification',
+    triggerStatus: JobStatus.RECEIVED,
+    body: 'Dear {{customer_name}},\nYour {{device_name}} has been received successfully for service.\nJob Card No: {{job_number}}\nWe will keep you updated about the repair status.\nThank you for choosing {{company_name}}.',
+    isSystem: true,
+  },
+  {
+    code: 'UNDER_INSPECTION',
+    name: 'Under Inspection',
+    metaTemplateName: 'job_under_inspection',
+    triggerStatus: JobStatus.UNDER_INSPECTION,
+    body: 'Dear {{customer_name}},\nYour device (Job No: {{job_number}}) is currently under inspection.\nWe will update you shortly.\nThank you.',
+    isSystem: true,
+  },
+  {
+    code: 'ESTIMATE_APPROVAL',
+    name: 'Estimate Approval',
+    metaTemplateName: 'job_estimate_approval',
+    triggerStatus: JobStatus.WAITING_FOR_APPROVAL,
+    body: 'Dear {{customer_name}},\nThe estimated repair cost for Job No: {{job_number}} is {{amount}}.\nPlease confirm your approval so we can proceed.',
+    isSystem: true,
+  },
+  {
+    code: 'REPAIR_IN_PROGRESS',
+    name: 'Repair In Progress',
+    metaTemplateName: 'job_repair_in_progress',
+    triggerStatus: JobStatus.IN_PROGRESS,
+    body: 'Dear {{customer_name}},\nRepair work for your {{device_name}} has started.\nJob Card No: {{job_number}}.\nThank you.',
+    isSystem: true,
+  },
+  {
+    code: 'WAITING_FOR_PARTS',
+    name: 'Waiting for Spare Parts',
+    metaTemplateName: 'job_waiting_for_parts',
+    triggerStatus: JobStatus.WAITING_FOR_PARTS,
+    body: 'Dear {{customer_name}},\nYour device repair is currently waiting for spare parts.\nJob Card No: {{job_number}}.\nWe will update you once the parts arrive.',
+    isSystem: true,
+  },
+  {
+    code: 'READY_FOR_DELIVERY',
+    name: 'Ready for Delivery',
+    metaTemplateName: 'job_ready_for_delivery',
+    triggerStatus: JobStatus.READY_FOR_DELIVERY,
+    body: 'Dear {{customer_name}},\nGood news! Your device repair is completed.\nJob Card No: {{job_number}}.\nFinal Amount: {{amount}}.\nYour device is ready for collection.\nThank you!',
+    isSystem: true,
+  },
+  {
+    code: 'DELIVERED',
+    name: 'Delivered',
+    metaTemplateName: 'job_delivered_confirmation',
+    triggerStatus: JobStatus.DELIVERED,
+    body: 'Dear {{customer_name}},\nYour device has been successfully delivered.\nJob Card No: {{job_number}}.\nThank you for choosing {{company_name}}.',
+    isSystem: true,
+  },
+  {
+    code: 'PAYMENT_REMINDER',
+    name: 'Payment Reminder',
+    metaTemplateName: 'payment_reminder',
+    triggerStatus: null,
+    body: 'Dear {{customer_name}},\nThis is a friendly reminder regarding the pending balance of {{pending_amount}} for Job Card No: {{job_number}} ({{device_name}}).\nTrack your job: {{tracking_url}}\nThank you, {{company_name}}.',
+    isSystem: true,
+  },
+  {
+    code: 'THANK_YOU_CONTACTING',
+    name: 'Thank You for Contacting Us',
+    metaTemplateName: 'thank_you_for_contacting',
+    triggerStatus: null,
+    body: 'Hello {{customer_name}},\n\nThank you for contacting {{company_name}}! We truly appreciate you reaching out to us.\n\nOur support team has received your inquiry and will assist you promptly. Feel free to share your device model, serial number, or requirement details here for faster assistance.\n\nWarm regards,\n{{company_name}} Support Team',
+    isSystem: true,
+  },
+  {
+    code: 'THANK_YOU_SERVICE_INQUIRY',
+    name: 'Thank You — Service & Replacement Inquiry',
+    metaTemplateName: 'thank_you_service_inquiry',
+    triggerStatus: null,
+    body: 'Dear {{customer_name}},\n\nThank you for contacting {{company_name}} regarding your {{device_name}}.\n\nReference Number: {{job_number}}\nOur technical team is reviewing your request and will share an update shortly. Track live status anytime: {{tracking_url}}\n\nBest regards,\n{{company_name}}',
+    isSystem: true,
+  },
+  {
+    code: 'THANK_YOU_FOLLOWUP',
+    name: 'Thank You for Contacting — Follow-Up',
+    metaTemplateName: 'thank_you_contact_followup',
+    triggerStatus: null,
+    body: 'Hello {{customer_name}},\n\nThank you for connecting with {{company_name}} today. We hope our team was able to assist you clearly.\n\nIf you need a repair estimate, warranty replacement update, or pickup scheduling, simply reply to this message anytime.\n\nThank you for choosing {{company_name}}!',
+    isSystem: true,
+  },
+];
+
+export const SYSTEM_WHATSAPP_LABELS = [
+  { name: 'New Customer', color: '#3B82F6', description: 'First-time customer inquiry' },
+  { name: 'Replacement', color: '#8B5CF6', description: 'Product replacement request' },
+  { name: 'Warranty', color: '#EC4899', description: 'Warranty claim and verification' },
+  { name: 'Technical Support', color: '#F59E0B', description: 'Technical assistance and troubleshooting' },
+  { name: 'Payment', color: '#10B981', description: 'Payment and invoice queries' },
+  { name: 'Pending Supplier', color: '#EF4444', description: 'Awaiting replacement unit from vendor' },
+  { name: 'Urgent', color: '#DC2626', description: 'High-priority VIP replacement' },
+  { name: 'Completed', color: '#059669', description: 'Replacement completed and delivered' },
+];
+
+export const SYSTEM_QUICK_REPLIES = [
+  {
+    shortcut: '/welcome',
+    title: 'Welcome Message',
+    category: 'General',
+    content: 'Hello {{customer_name}}, welcome! How can we assist you with your product replacement or service today?',
+    variables: ['customer_name'],
+  },
+  {
+    shortcut: '/hours',
+    title: 'Working Hours',
+    category: 'Office',
+    content: 'Our service center hours are Monday to Saturday, 9:30 AM to 7:00 PM. We remain closed on Sundays and public holidays.',
+    variables: [],
+  },
+  {
+    shortcut: '/status',
+    title: 'Replacement Status',
+    category: 'Replacement',
+    content: 'Dear {{customer_name}}, your replacement ticket {{ticket_number}} for {{product_name}} is currently {{replacement_status}}. We will keep you notified.',
+    variables: ['customer_name', 'ticket_number', 'product_name', 'replacement_status'],
+  },
+  {
+    shortcut: '/ready',
+    title: 'Product Ready for Collection',
+    category: 'Replacement',
+    content: 'Dear {{customer_name}}, your replacement product ({{product_name}}, Serial: {{new_serial_number}}) is ready for collection. Please bring your replacement receipt.',
+    variables: ['customer_name', 'product_name', 'new_serial_number'],
+  },
+  {
+    shortcut: '/thanks',
+    title: 'Thank You Message',
+    category: 'General',
+    content: 'Thank you for choosing us! If you have any further questions, please do not hesitate to contact us.',
+    variables: [],
+  },
+];
+
+export const SYSTEM_PORTAL_TEMPLATES: {
+  code: string;
+  name: string;
+  category: TemplateCategory;
+  language: string;
+  headerType: string;
+  headerContent?: string;
+  body: string;
+  footer: string;
+  triggerStatus?: ReplacementStatus;
+  status: TemplateApprovalStatus;
+  isSystem: boolean;
+}[] = [
+  {
+    code: 'product_received',
+    name: 'Product Received',
+    category: TemplateCategory.UTILITY,
+    language: 'en_US',
+    headerType: 'TEXT',
+    headerContent: 'Product Received',
+    body: 'Dear {{customer_name}},\n\nYour product has been received successfully.\n\nReplacement Ticket: {{ticket_number}}\nProduct: {{product_name}}\nSerial Number: {{serial_number}}\n\nWe will keep you updated about the replacement process.\n\nThank you.',
+    footer: 'Customer Support',
+    triggerStatus: ReplacementStatus.RECEIVED,
+    status: TemplateApprovalStatus.APPROVED,
+    isSystem: true,
+  },
+  {
+    code: 'replacement_under_process',
+    name: 'Replacement Under Process',
+    category: TemplateCategory.UTILITY,
+    language: 'en_US',
+    headerType: 'TEXT',
+    headerContent: 'Status Update',
+    body: 'Dear {{customer_name}},\n\nYour replacement request is currently being processed.\n\nTicket Number: {{ticket_number}}\nProduct: {{product_name}}\nStatus: {{replacement_status}}\n\nThank you.',
+    footer: 'Customer Support',
+    triggerStatus: ReplacementStatus.UNDER_PROCESS,
+    status: TemplateApprovalStatus.APPROVED,
+    isSystem: true,
+  },
+  {
+    code: 'product_ready_for_collection',
+    name: 'Product Ready for Collection',
+    category: TemplateCategory.UTILITY,
+    language: 'en_US',
+    headerType: 'TEXT',
+    headerContent: 'Ready for Collection',
+    body: 'Dear {{customer_name}},\n\nYour replacement product is ready for collection.\n\nTicket Number: {{ticket_number}}\nProduct: {{product_name}}\nNew Serial Number: {{new_serial_number}}\n\nPlease bring your replacement receipt when visiting our office.\n\nThank you.',
+    footer: 'Customer Support',
+    triggerStatus: ReplacementStatus.READY_FOR_COLLECTION,
+    status: TemplateApprovalStatus.APPROVED,
+    isSystem: true,
+  },
+  {
+    code: 'replacement_completed',
+    name: 'Replacement Completed',
+    category: TemplateCategory.UTILITY,
+    language: 'en_US',
+    headerType: 'TEXT',
+    headerContent: 'Replacement Completed',
+    body: 'Dear {{customer_name}},\n\nYour product replacement has been completed successfully.\n\nTicket Number: {{ticket_number}}\nProduct: {{product_name}}\nNew Serial Number: {{new_serial_number}}\n\nThank you!',
+    footer: 'Customer Support',
+    triggerStatus: ReplacementStatus.COMPLETED,
+    status: TemplateApprovalStatus.APPROVED,
+    isSystem: true,
+  },
+];

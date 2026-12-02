@@ -1,0 +1,33 @@
+{
+  "name": "service-center-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-ready Computer Hardware & IT Service Center Management System",
+  "scripts": {
+    "db:start": "node scripts/start-local-postgres.mjs",
+    "db:generate": "npm --prefix backend run prisma:generate",
+    "db:push": "npm --prefix backend run prisma:push",
+    "db:migrate": "npm --prefix backend run prisma:migrate",
+    "db:seed": "npm --prefix backend run seed",
+    "start": "node scripts/dev.mjs",
+    "start:prod": "node scripts/start.mjs",
+    "setup": "node scripts/setup.mjs",
+    "setup:migrate": "node scripts/setup.mjs --migrate",
+    "all": "node scripts/dev.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:host": "node scripts/dev.mjs --host",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "package:zip": "node scripts/create-release-zip.mjs"
+  },
+  "devDependencies": {
+    "embedded-postgres": "*"
+  },
+  "dependencies": {
+    "@types/qrcode": "^1.5.6",
+    "qrcode": "^1.5.4"
+  }
+}
